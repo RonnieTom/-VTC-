@@ -9,7 +9,7 @@
 
   function badgeClass(badge) {
     if (!badge) return "";
-    if (badge.indexOf("冷藏") >= 0) return "cold";
+    if (badge.indexOf("冷藏") >= 0 || badge.indexOf("急凍") >= 0) return "cold";
     if (badge.indexOf("有機") >= 0 || badge.indexOf("當日") >= 0) return "soft";
     return "";
   }
@@ -75,6 +75,31 @@
     el.innerHTML = list.map(cardHTML).join("");
   }
 
+  function renderPriceTable(tbody, list) {
+    if (!tbody) return;
+    var rows = list
+      .slice()
+      .sort(function (a, b) {
+        return String(a.sku || "").localeCompare(String(b.sku || ""));
+      })
+      .map(function (p) {
+        return (
+          "<tr><td>" +
+          (p.sku || "—") +
+          '</td><td><a href="product.html?id=' +
+          p.id +
+          '">' +
+          p.name +
+          "</a></td><td>" +
+          (p.category || "") +
+          '</td><td class="num">' +
+          Number(p.price).toFixed(2) +
+          "</td></tr>"
+        );
+      });
+    tbody.innerHTML = rows.join("");
+  }
+
   function queryOpts() {
     var params = new URLSearchParams(window.location.search || "");
     return {
@@ -116,29 +141,45 @@
     cardHTML: cardHTML,
     allProducts: allProducts,
     filterProducts: filterProducts,
-    renderInto: renderInto
+    renderInto: renderInto,
+    renderPriceTable: renderPriceTable
   };
 
   ready(function () {
     var grid = document.getElementById("product-grid");
     var homeDeals = document.getElementById("home-deals");
     var homeBest = document.getElementById("home-best");
+    var priceBody = document.getElementById("price-table-body");
+    var countEl = document.getElementById("product-count");
     var list = allProducts();
 
     if (homeDeals) {
       renderInto(
         homeDeals,
-        filterProducts(list, { deals: true, cat: "all", q: "" }).slice(0, 4)
+        filterProducts(list, { deals: true, cat: "all", q: "" }).slice(0, 8)
       );
     }
     if (homeBest) {
-      renderInto(homeBest, list.slice(0, 4));
+      // 熱賣：庫存較高 + 有優惠優先
+      var ranked = list.slice().sort(function (a, b) {
+        var sa = (b.stock || 0) - (a.stock || 0);
+        if (sa !== 0) return sa;
+        return (b.was ? 1 : 0) - (a.was ? 1 : 0);
+      });
+      renderInto(homeBest, ranked.slice(0, 8));
     }
     if (grid) {
       var opts = queryOpts();
       fillSearchInput(opts);
       syncChips(opts);
-      renderInto(grid, filterProducts(list, opts));
+      var filtered = filterProducts(list, opts);
+      renderInto(grid, filtered);
+      if (countEl) {
+        countEl.textContent = "共 " + filtered.length + " 件商品";
+      }
+      if (priceBody) renderPriceTable(priceBody, filtered.length ? filtered : list);
+    } else if (priceBody) {
+      renderPriceTable(priceBody, list);
     }
   });
 })();

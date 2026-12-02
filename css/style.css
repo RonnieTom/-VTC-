@@ -288,7 +288,7 @@ main {
 /* Category shortcuts */
 .cat-shortcuts {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(8, 1fr);
   gap: 10px;
   margin-bottom: 18px;
 }
@@ -982,7 +982,7 @@ table.data .num { text-align: right; white-space: nowrap; }
   .loc-chip { display: none; }
   .promo-grid { grid-template-columns: 1fr; }
   .banner-stack { grid-template-columns: 1fr 1fr; }
-  .cat-shortcuts { grid-template-columns: repeat(3, 1fr); }
+  .cat-shortcuts { grid-template-columns: repeat(4, 1fr); }
   .product-grid,
   .product-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
   .trust-strip { grid-template-columns: 1fr 1fr; }
