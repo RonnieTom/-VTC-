@@ -699,7 +699,326 @@ window.LaneMartCatalog = {
     sku: "M03",
     desc: "肉質彈牙，適合炒、煮湯或焗。",
     points: ["急凍", "彈牙", "宴客"]
-  }
+  },
+watermelon: {
+    id: "watermelon", name: "西瓜", pack: "約 2.5kg／個", price: 48, was: 58,
+    category: "蔬果", cat: "produce", unit: "約 2.5kg／個", image: "images/watermelon.jpg",
+    badge: "限時優惠", stock: 18, sku: "A06",
+    desc: "清甜多汁，夏日消暑首選。", points: ["多汁", "消暑", "分享裝"]
+  },
+  pineapple: {
+    id: "pineapple", name: "新鮮鳳梨", pack: "1 個", price: 32, was: 0,
+    category: "蔬果", cat: "produce", unit: "1 個", image: "images/pineapple.jpg",
+    badge: "", stock: 22, sku: "A07",
+    desc: "酸甜適中，可鮮食或煮糖水。", points: ["香甜", "維他命 C", "當季"]
+  },
+  mango: {
+    id: "mango", name: "泰國芒果", pack: "2 個／份", price: 36, was: 0,
+    category: "蔬果", cat: "produce", unit: "2 個／份", image: "images/mango.jpg",
+    badge: "季節限定", stock: 20, sku: "A08",
+    desc: "肉質細滑，香味濃郁。", points: ["香甜", "細滑", "甜品"]
+  },
+  lemon: {
+    id: "lemon", name: "新鮮檸檬", pack: "4 個／袋", price: 16, was: 0,
+    category: "蔬果", cat: "produce", unit: "4 個／袋", image: "images/lemon.jpg",
+    badge: "", stock: 40, sku: "A09",
+    desc: "酸香清爽，適合飲品與調味。", points: ["酸香", "調味", "榨汁"]
+  },
+  avocado: {
+    id: "avocado", name: "熟成牛油果", pack: "2 個／份", price: 34, was: 0,
+    category: "蔬果", cat: "produce", unit: "2 個／份", image: "images/avocado.jpg",
+    badge: "", stock: 26, sku: "A10",
+    desc: "奶香綿密，沙律與多士好拍檔。", points: ["健康油脂", "即食", "沙律"]
+  },
+  pear: {
+    id: "pear", name: "豐水梨", pack: "3 個／袋", price: 26, was: 0,
+    category: "蔬果", cat: "produce", unit: "3 個／袋", image: "images/pear.jpg",
+    badge: "", stock: 30, sku: "A11",
+    desc: "清甜多汁，口感爽脆。", points: ["清甜", "爽脆", "鮮食"]
+  },
+  peach: {
+    id: "peach", name: "水蜜桃", pack: "4 個／盒", price: 42, was: 48,
+    category: "蔬果", cat: "produce", unit: "4 個／盒", image: "images/peach.jpg",
+    badge: "限時優惠", stock: 18, sku: "A12",
+    desc: "香氣濃郁，果肉柔軟多汁。", points: ["香甜", "季節", "甜品"]
+  },
+  kiwi: {
+    id: "kiwi", name: "奇異果", pack: "6 個／盒", price: 28, was: 0,
+    category: "蔬果", cat: "produce", unit: "6 個／盒", image: "images/kiwi.jpg",
+    badge: "", stock: 28, sku: "A13",
+    desc: "酸甜可口，富含維他命 C。", points: ["維他命 C", "酸甜", "即食"]
+  },
+  blueberry: {
+    id: "blueberry", name: "新鮮藍莓", pack: "125g／盒", price: 35, was: 0,
+    category: "蔬果", cat: "produce", unit: "125g／盒", image: "images/blueberry.jpg",
+    badge: "", stock: 24, sku: "A14",
+    desc: "顆粒飽滿，可加乳酪或麥片。", points: ["抗氧化", "即食", "早餐"]
+  },
+  corn: {
+    id: "corn", name: "甜玉米", pack: "2 條／份", price: 14, was: 0,
+    category: "蔬果", cat: "produce", unit: "2 條／份", image: "images/corn.jpg",
+    badge: "", stock: 36, sku: "V09",
+    desc: "甜美飽滿，蒸煮或燒烤皆宜。", points: ["甜美", "纖維", "快煮"]
+  },
+  mushroom: {
+    id: "mushroom", name: "白蘑菇", pack: "200g／盒", price: 15, was: 0,
+    category: "蔬果", cat: "produce", unit: "200g／盒", image: "images/mushroom.jpg",
+    badge: "", stock: 32, sku: "V10",
+    desc: "鮮嫩可口，炒菜與湯品適用。", points: ["鮮嫩", "快炒", "湯品"]
+  },
+  garlic: {
+    id: "garlic", name: "新鮮蒜頭", pack: "250g／份", price: 9, was: 0,
+    category: "蔬果", cat: "produce", unit: "250g／份", image: "images/garlic.jpg",
+    badge: "", stock: 60, sku: "V11",
+    desc: "煮食提味必備，香氣濃郁。", points: ["提味", "耐存放", "煮食"]
+  },
+  ginger: {
+    id: "ginger", name: "新鮮薑", pack: "200g／份", price: 8, was: 0,
+    category: "蔬果", cat: "produce", unit: "200g／份", image: "images/ginger.jpg",
+    badge: "", stock: 50, sku: "V12",
+    desc: "辛香暖胃，煲湯炒菜常用。", points: ["辛香", "煲湯", "調味"]
+  },
+  cabbage: {
+    id: "cabbage", name: "椰菜", pack: "約 1kg／個", price: 12, was: 0,
+    category: "蔬果", cat: "produce", unit: "約 1kg／個", image: "images/cabbage.jpg",
+    badge: "", stock: 28, sku: "V13",
+    desc: "清甜爽脆，炒、炆、沙律皆可。", points: ["家常", "爽脆", "多用途"]
+  },
+  pepper: {
+    id: "pepper", name: "紅甜椒", pack: "2 個／份", price: 16, was: 0,
+    category: "蔬果", cat: "produce", unit: "2 個／份", image: "images/pepper.jpg",
+    badge: "", stock: 30, sku: "V14",
+    desc: "色澤鮮豔，微甜爽口。", points: ["微甜", "色彩", "快炒"]
+  },
+  eggplant: {
+    id: "eggplant", name: "茄子", pack: "2 條／份", price: 13, was: 0,
+    category: "蔬果", cat: "produce", unit: "2 條／份", image: "images/eggplant.jpg",
+    badge: "", stock: 26, sku: "V15",
+    desc: "適合紅燒、蒸或煎炸。", points: ["綿軟", "中菜", "易煮"]
+  },
+  celery: {
+    id: "celery", name: "西芹", pack: "約 400g／份", price: 14, was: 0,
+    category: "蔬果", cat: "produce", unit: "約 400g／份", image: "images/celery.jpg",
+    badge: "", stock: 24, sku: "V16",
+    desc: "清脆芳香，沙律與炒菜適用。", points: ["清脆", "低卡", "沙律"]
+  },
+  asparagus: {
+    id: "asparagus", name: "蘆筍", pack: "200g／束", price: 28, was: 0,
+    category: "蔬果", cat: "produce", unit: "200g／束", image: "images/asparagus.jpg",
+    badge: "", stock: 18, sku: "V17",
+    desc: "鮮嫩爽口，清炒或焗烤皆宜。", points: ["鮮嫩", "快煮", "宴客"]
+  },
+
+  skimmilk: {
+    id: "skimmilk", name: "低脂鮮奶", pack: "1L／瓶", price: 24, was: 0,
+    category: "乳品", cat: "dairy", unit: "1L／瓶", image: "images/skimmilk.jpg",
+    badge: "冷藏", stock: 34, sku: "D06",
+    desc: "較低脂肪，日常飲用更清爽。", points: ["低脂", "冷藏", "日常"]
+  },
+  cream: {
+    id: "cream", name: "淡忌廉", pack: "250ml／盒", price: 22, was: 0,
+    category: "乳品", cat: "dairy", unit: "250ml／盒", image: "images/cream.jpg",
+    badge: "冷藏", stock: 20, sku: "D07",
+    desc: "烘焙與咖啡必備，奶香濃郁。", points: ["烘焙", "咖啡", "冷藏"]
+  },
+
+  donut: {
+    id: "donut", name: "糖霜冬甩", pack: "4 件／盒", price: 28, was: 0,
+    category: "烘焙", cat: "bakery", unit: "4 件／盒", image: "images/donut.jpg",
+    badge: "當日烘焙", stock: 16, sku: "B05",
+    desc: "鬆軟香甜，下午茶分享裝。", points: ["香甜", "分享", "即食"]
+  },
+  cake: {
+    id: "cake", name: "朱古力蛋糕", pack: "1 件", price: 48, was: 55,
+    category: "烘焙", cat: "bakery", unit: "1 件", image: "images/cake.jpg",
+    badge: "限時優惠", stock: 10, sku: "B06",
+    desc: "濃郁朱古力，慶祝時刻首選。", points: ["濃郁", "甜品", "分享"]
+  },
+  baguette: {
+    id: "baguette", name: "法式長棍", pack: "1 條", price: 18, was: 0,
+    category: "烘焙", cat: "bakery", unit: "1 條", image: "images/baguette.jpg",
+    badge: "當日烘焙", stock: 18, sku: "B07",
+    desc: "外脆內軟，配湯或芝士最佳。", points: ["外脆", "當日", "配餐"]
+  },
+
+  sparkling: {
+    id: "sparkling", name: "氣泡水", pack: "500ml／瓶", price: 10, was: 0,
+    category: "飲品", cat: "drinks", unit: "500ml／瓶", image: "images/sparkling.jpg",
+    badge: "", stock: 70, sku: "R06",
+    desc: "清爽無糖，日常補水選擇。", points: ["無糖", "氣泡", "即飲"]
+  },
+  soymilk: {
+    id: "soymilk", name: "原味豆奶", pack: "1L／盒", price: 18, was: 0,
+    category: "飲品", cat: "drinks", unit: "1L／盒", image: "images/soymilk.jpg",
+    badge: "", stock: 40, sku: "R07",
+    desc: "植物蛋白，可熱飲或冰鎮。", points: ["植物奶", "早餐", "無乳糖"]
+  },
+  applejuice: {
+    id: "applejuice", name: "蘋果汁", pack: "1L／瓶", price: 26, was: 0,
+    category: "飲品", cat: "drinks", unit: "1L／瓶", image: "images/applejuice.jpg",
+    badge: "", stock: 30, sku: "R08",
+    desc: "清甜果香，適合一家大小。", points: ["果香", "家庭", "冷藏後更佳"]
+  },
+  milktea: {
+    id: "milktea", name: "港式奶茶", pack: "250ml／杯", price: 16, was: 0,
+    category: "飲品", cat: "drinks", unit: "250ml／杯", image: "images/milktea.jpg",
+    badge: "熱賣", stock: 35, sku: "R09",
+    desc: "茶香濃郁，即開即飲。", points: ["茶香", "即飲", "港式"]
+  },
+
+  popcorn: {
+    id: "popcorn", name: "奶油爆谷", pack: "100g／桶", price: 18, was: 0,
+    category: "零食", cat: "snacks", unit: "100g／桶", image: "images/popcorn.jpg",
+    badge: "", stock: 40, sku: "N05",
+    desc: "香脆奶油味，電影時光必備。", points: ["香脆", "分享", "即食"]
+  },
+  candy: {
+    id: "candy", name: "雜錦糖果", pack: "200g／包", price: 22, was: 0,
+    category: "零食", cat: "snacks", unit: "200g／包", image: "images/candy.jpg",
+    badge: "", stock: 45, sku: "N06",
+    desc: "多種口味，派對小食。", points: ["派對", "分享", "甜食"]
+  },
+  crackers: {
+    id: "crackers", name: "蘇打餅乾", pack: "300g／包", price: 20, was: 0,
+    category: "零食", cat: "snacks", unit: "300g／包", image: "images/crackers.jpg",
+    badge: "", stock: 38, sku: "N07",
+    desc: "鹹香酥脆，配茶配咖啡。", points: ["酥脆", "下午茶", "耐存放"]
+  },
+  biscuits: {
+    id: "biscuits", name: "奶油餅乾", pack: "250g／盒", price: 24, was: 28,
+    category: "零食", cat: "snacks", unit: "250g／盒", image: "images/biscuits.jpg",
+    badge: "限時優惠", stock: 32, sku: "N08",
+    desc: "奶香濃郁，茶點首選。", points: ["奶香", "茶點", "分享"]
+  },
+
+  flour: {
+    id: "flour", name: "中筋麵粉", pack: "1kg／包", price: 16, was: 0,
+    category: "乾貨", cat: "pantry", unit: "1kg／包", image: "images/flour.jpg",
+    badge: "", stock: 40, sku: "P05",
+    desc: "烘焙與包點通用麵粉。", points: ["烘焙", "耐存放", "家常"]
+  },
+  sugar: {
+    id: "sugar", name: "幼砂糖", pack: "1kg／包", price: 14, was: 0,
+    category: "乾貨", cat: "pantry", unit: "1kg／包", image: "images/sugar.jpg",
+    badge: "", stock: 50, sku: "P06",
+    desc: "煮食烘焙調甜必備。", points: ["調甜", "烘焙", "耐存放"]
+  },
+  salt: {
+    id: "salt", name: "海鹽", pack: "500g／瓶", price: 12, was: 0,
+    category: "乾貨", cat: "pantry", unit: "500g／瓶", image: "images/salt.jpg",
+    badge: "", stock: 55, sku: "P07",
+    desc: "日常煮食調味，顆粒細緻。", points: ["調味", "家常", "耐用"]
+  },
+  vinegar: {
+    id: "vinegar", name: "白米醋", pack: "500ml／瓶", price: 11, was: 0,
+    category: "乾貨", cat: "pantry", unit: "500ml／瓶", image: "images/vinegar.jpg",
+    badge: "", stock: 42, sku: "P08",
+    desc: "涼拌醃漬與中菜調味適用。", points: ["醃漬", "涼拌", "調味"]
+  },
+  ketchup: {
+    id: "ketchup", name: "番茄醬", pack: "340g／瓶", price: 15, was: 0,
+    category: "乾貨", cat: "pantry", unit: "340g／瓶", image: "images/ketchup.jpg",
+    badge: "", stock: 36, sku: "P09",
+    desc: "薯條、肉排與兒童餐常備。", points: ["沾醬", "家常", "酸甜"]
+  },
+  honey: {
+    id: "honey", name: "純蜂蜜", pack: "500g／樽", price: 58, was: 0,
+    category: "乾貨", cat: "pantry", unit: "500g／樽", image: "images/honey.jpg",
+    badge: "", stock: 20, sku: "P10",
+    desc: "天然甜味，可沖水或塗多士。", points: ["天然", "沖飲", "早餐"]
+  },
+  oatmeal: {
+    id: "oatmeal", name: "即食燕麥", pack: "500g／盒", price: 32, was: 0,
+    category: "乾貨", cat: "pantry", unit: "500g／盒", image: "images/oatmeal.jpg",
+    badge: "", stock: 28, sku: "P11",
+    desc: "高纖早餐，加水或奶即可。", points: ["高纖", "早餐", "快捷"]
+  },
+  beans: {
+    id: "beans", name: "紅腰豆", pack: "400g／罐", price: 12, was: 0,
+    category: "乾貨", cat: "pantry", unit: "400g／罐", image: "images/beans.jpg",
+    badge: "", stock: 34, sku: "P12",
+    desc: "即開即用，沙律與燉菜適用。", points: ["罐裝", "蛋白質", "方便"]
+  },
+  tuna: {
+    id: "tuna", name: "吞拿魚罐", pack: "185g／罐", price: 16, was: 0,
+    category: "乾貨", cat: "pantry", unit: "185g／罐", image: "images/tuna.jpg",
+    badge: "", stock: 40, sku: "P13",
+    desc: "沙律、三文治與意粉好拍檔。", points: ["即食", "高蛋白", "耐存放"]
+  },
+
+  pizza: {
+    id: "pizza", name: "急凍薄餅", pack: "1 件", price: 42, was: 48,
+    category: "急凍", cat: "frozen", unit: "1 件", image: "images/pizza.jpg",
+    badge: "限時優惠", stock: 22, sku: "F04",
+    desc: "焗爐加熱即食，週末電影餐。", points: ["急凍", "方便", "分享"]
+  },
+  fries: {
+    id: "fries", name: "急凍薯條", pack: "750g／包", price: 28, was: 0,
+    category: "急凍", cat: "frozen", unit: "750g／包", image: "images/fries.jpg",
+    badge: "急凍", stock: 30, sku: "F05",
+    desc: "外脆內軟，氣炸或焗爐皆可。", points: ["急凍", "氣炸", "家庭裝"]
+  },
+  fishfingers: {
+    id: "fishfingers", name: "急凍魚柳條", pack: "300g／盒", price: 36, was: 0,
+    category: "急凍", cat: "frozen", unit: "300g／盒", image: "images/fishfingers.jpg",
+    badge: "急凍", stock: 24, sku: "F06",
+    desc: "兒童友善，焗或煎皆宜。", points: ["急凍", "兒童", "快煮"]
+  },
+  edamame: {
+    id: "edamame", name: "急凍枝豆", pack: "400g／包", price: 22, was: 0,
+    category: "急凍", cat: "frozen", unit: "400g／包", image: "images/edamame.jpg",
+    badge: "急凍", stock: 26, sku: "F07",
+    desc: "水煮加鹽即成開胃小食。", points: ["急凍", "開胃", "蛋白質"]
+  },
+
+  pork: {
+    id: "pork", name: "新鮮豬扒", pack: "約 400g／包", price: 42, was: 0,
+    category: "肉類海鮮", cat: "meat", unit: "約 400g／包", image: "images/pork.jpg",
+    badge: "冷藏", stock: 20, sku: "M04",
+    desc: "煎炸或炆煮皆宜，肉質結實。", points: ["冷藏", "家常", "易煮"]
+  },
+  beef: {
+    id: "beef", name: "牛柳", pack: "約 300g／份", price: 78, was: 88,
+    category: "肉類海鮮", cat: "meat", unit: "約 300g／份", image: "images/beef.jpg",
+    badge: "限時優惠", stock: 14, sku: "M05",
+    desc: "嫩滑多汁，適合快炒或西餐。", points: ["嫩滑", "冷藏", "宴客"]
+  },
+  tofu: {
+    id: "tofu", name: "嫩豆腐", pack: "400g／盒", price: 10, was: 0,
+    category: "肉類海鮮", cat: "meat", unit: "400g／盒", image: "images/tofu.jpg",
+    badge: "冷藏", stock: 40, sku: "M06",
+    desc: "植物蛋白，蒸、煮、湯皆可。", points: ["植物蛋白", "冷藏", "家常"]
+  },
+  bacon: {
+    id: "bacon", name: "煙肉片", pack: "200g／包", price: 32, was: 0,
+    category: "肉類海鮮", cat: "meat", unit: "200g／包", image: "images/bacon.jpg",
+    badge: "冷藏", stock: 22, sku: "M07",
+    desc: "香脆煙燻味，早餐與意粉常用。", points: ["煙燻", "早餐", "冷藏"]
+  },
+  sausage: {
+    id: "sausage", name: "豬肉香腸", pack: "300g／包", price: 28, was: 0,
+    category: "肉類海鮮", cat: "meat", unit: "300g／包", image: "images/sausage.jpg",
+    badge: "冷藏", stock: 26, sku: "M08",
+    desc: "煎烤即食，野餐與早餐適用。", points: ["方便", "煎烤", "冷藏"]
+  },
+  ham: {
+    id: "ham", name: "火腿片", pack: "200g／包", price: 26, was: 0,
+    category: "肉類海鮮", cat: "meat", unit: "200g／包", image: "images/ham.jpg",
+    badge: "冷藏", stock: 28, sku: "M09",
+    desc: "三文治與沙律常用。", points: ["即食", "三文治", "冷藏"]
+  },
+  crab: {
+    id: "crab", name: "急凍蟹鉗", pack: "400g／包", price: 68, was: 0,
+    category: "肉類海鮮", cat: "meat", unit: "400g／包", image: "images/crab.jpg",
+    badge: "急凍", stock: 12, sku: "M10",
+    desc: "肉質鮮甜，蒸煮或焗皆宜。", points: ["急凍", "鮮甜", "宴客"]
+  },
+  squid: {
+    id: "squid", name: "急凍鮮魷", pack: "300g／包", price: 38, was: 0,
+    category: "肉類海鮮", cat: "meat", unit: "300g／包", image: "images/squid.jpg",
+    badge: "急凍", stock: 18, sku: "M11",
+    desc: "爽脆彈牙，炒粉炒菜好選擇。", points: ["急凍", "彈牙", "快炒"]
+  },
 };
 
 window.LaneMartCategories = [

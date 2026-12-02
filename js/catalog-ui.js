@@ -149,7 +149,6 @@
     var grid = document.getElementById("product-grid");
     var homeDeals = document.getElementById("home-deals");
     var homeBest = document.getElementById("home-best");
-    var priceBody = document.getElementById("price-table-body");
     var countEl = document.getElementById("product-count");
     var list = allProducts();
 
@@ -177,9 +176,6 @@
       if (countEl) {
         countEl.textContent = "共 " + filtered.length + " 件商品";
       }
-      if (priceBody) renderPriceTable(priceBody, filtered.length ? filtered : list);
-    } else if (priceBody) {
-      renderPriceTable(priceBody, list);
     }
   });
 })();
