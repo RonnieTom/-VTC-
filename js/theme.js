@@ -15,8 +15,16 @@
     document.documentElement.setAttribute("data-theme", next);
 
     var button = document.getElementById("theme-toggle");
-    var label = button && button.querySelector(".theme-label");
-    if (label) label.textContent = next === "dark" ? "白晝" : "黑夜";
+    if (button) {
+      button.setAttribute(
+        "aria-label",
+        next === "dark" ? "切換為白晝模式" : "切換為黑夜模式"
+      );
+      button.setAttribute(
+        "title",
+        next === "dark" ? "切換為白晝模式" : "切換為黑夜模式"
+      );
+    }
 
     if (persist !== false) {
       try {
