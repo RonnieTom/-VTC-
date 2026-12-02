@@ -47,14 +47,28 @@
     root.style.setProperty("--theme-r", Math.ceil(radius) + "px");
   }
 
+  function canUseViewTransition() {
+    if (typeof document.startViewTransition !== "function") return false;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return false;
+    }
+    // iOS / 觸控裝置上 View Transition 容易裁切主內容，改瞬切
+    if (window.matchMedia && window.matchMedia("(max-width: 980px)").matches) {
+      return false;
+    }
+    if (window.matchMedia && window.matchMedia("(hover: none)").matches) {
+      return false;
+    }
+    var ua = navigator.userAgent || "";
+    if (/iPhone|iPad|iPod/i.test(ua)) return false;
+    return true;
+  }
+
   function toggleThemeAnimated() {
     var next = currentTheme() === "dark" ? "light" : "dark";
     var button = document.getElementById("theme-toggle");
-    var reduce =
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (!button || reduce || typeof document.startViewTransition !== "function") {
+    if (!button || !canUseViewTransition()) {
       applyTheme(next);
       return;
     }

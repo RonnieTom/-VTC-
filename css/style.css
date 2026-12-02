@@ -83,7 +83,15 @@ html[data-theme="dark"] {
 html {
   scroll-behavior: smooth;
   height: 100%;
-  view-transition-name: root;
+}
+
+/* 僅在桌面啟用圓形主題過渡，避免 iOS Safari 把主內容裁切掉 */
+@supports (view-transition-name: root) {
+  @media (hover: hover) and (pointer: fine) and (min-width: 981px) {
+    html {
+      view-transition-name: root;
+    }
+  }
 }
 
 body {
@@ -159,23 +167,32 @@ ul, ol { margin: 0 0 1em; padding-left: 1.15em; }
 }
 
 .header-main {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "brand search actions";
   gap: 12px;
+  align-items: center;
   padding: 8px 0;
 }
 
 .header-left {
+  grid-area: brand;
   display: flex;
   align-items: center;
-  gap: 12px;
-  flex: 1 1 auto;
+  gap: 8px;
+  min-width: 0;
+}
+
+.header-main > .search-box,
+.header-search {
+  grid-area: search;
+  width: 100%;
   min-width: 0;
 }
 
 .header-right,
 .header-actions {
+  grid-area: actions;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -358,6 +375,10 @@ main {
   flex: 1 0 auto;
   padding: 10px 0 24px;
   width: 100%;
+  min-height: 40vh;
+  display: block;
+  position: relative;
+  z-index: 1;
 }
 
 /* Promo banners */
@@ -1108,20 +1129,12 @@ html[data-theme="dark"] .footer-grid h3 {
 
 @media (max-width: 980px) {
   .header-main {
-    display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
       "brand actions"
       "search search";
     gap: 8px 10px;
   }
-  .header-left {
-    display: contents;
-  }
-  .header-left .brand { grid-area: brand; }
-  .header-left .search-box { grid-area: search; }
-  .header-right,
-  .header-actions { grid-area: actions; }
   .loc-chip.delivery-chip { display: none; }
   .promo-grid { grid-template-columns: 1fr; }
   .banner.main { min-height: 180px; }
@@ -1132,6 +1145,8 @@ html[data-theme="dark"] .footer-grid h3 {
   .trust-strip { grid-template-columns: 1fr 1fr; }
   .pdp { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
+  main { min-height: 50vh; }
+  .site-footer { margin-top: 12px; }
 }
 
 @media (max-width: 640px) {
@@ -1156,6 +1171,20 @@ html[data-theme="dark"] .footer-grid h3 {
   }
   .loc-chip { display: none; }
   .header-right .cart-chip { padding: 8px 10px; }
+  /* 頁腳保持在主內容之後，不要「浮」到畫面中段 */
+  body {
+    min-height: 100%;
+    min-height: 100dvh;
+  }
+  main {
+    flex: 1 0 auto;
+    min-height: auto;
+  }
+  .site-footer {
+    margin-top: 16px;
+    position: relative;
+    z-index: 0;
+  }
 }
 
 @media (min-width: 1600px) {
