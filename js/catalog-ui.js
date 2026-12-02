@@ -30,7 +30,7 @@
       '<article class="p-card" data-id="' + p.id + '" data-cat="' + p.cat + '">' +
       badge + badge3d +
       '<a class="thumb" href="' + detail + '">' +
-      '<img src="' + p.image + '" width="400" height="400" alt="' + p.name + '" loading="lazy">' +
+      '<img src="' + p.image + '" width="800" height="800" alt="' + p.name + '" loading="lazy">' +
       "</a>" +
       '<div class="body">' +
       '<a class="name" href="' + detail + '">' + p.name + "</a>" +
